@@ -33,7 +33,7 @@ function Profile() {
             </h1>
             <h1>
               Email Verified :{" "}
-              <span className="text-orange-600 font-bold">
+              <span className="text-green-600 font-bold">
                 {user?.email_verified && "true"}
               </span>
             </h1>
