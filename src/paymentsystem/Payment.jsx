@@ -1,9 +1,7 @@
-import React from "react";
 import { useLocation } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
 import CryptoJS from "crypto-js";
 import Button from "../components/Common/Button";
-
 function Payment() {
   const location = useLocation();
   const totalPrice = location.state;
@@ -11,10 +9,11 @@ function Payment() {
   const message = `total_amount=${totalPrice},transaction_uuid=${transaction_uuid},product_code=EPAYTEST`;
   let hash = CryptoJS.HmacSHA256(message, "8gBm/:&EnhH.1/q");
   let signature = CryptoJS.enc.Base64.stringify(hash);
+
   return (
-    <div className="bg-gray-100 w-fit p-5 m-auto items-end flex justify-center gap-x-5">
+    <div  className="bg-gray-300 w-[500px] p-5 mt-50 justify-center m-auto items-end flex gap-5 " >
       <form
-        className="bg-white p-2"
+        className="  space-y-3 text-end  "
         action="https://rc-epay.esewa.com.np/api/epay/main/v2/form"
         method="POST"
       >
@@ -53,6 +52,7 @@ function Payment() {
           value="EPAYTEST"
           required
         />
+        
         <input
           type="hidden"
           id="product_service_charge"
@@ -95,19 +95,13 @@ function Payment() {
           value={signature}
           required
         />
-        <h1 className="text-4xl relative left-20  font-bold text-orange-600">
-          Rs.{totalPrice}
-        </h1>
-        <input
-          className="bg-green-700  rounded-4xl text-white  p-4 w-48"
-          value="Pay Via Esewa"
-          type="submit"
-        />
+
+        <h1  className="text-4xl relative left-20  font-bold text-orange-600">Rs.{totalPrice}</h1>
+        <input  className="bg-green-700  rounded-4xl text-white  p-4 w-48" value="Pay Via Esewa" type="submit" />
       </form>
 
-      <Button color="yellow" width="200px" hight="56px">
-        Back
-      </Button>
+      <Button color='yellow'  width='200px'  hight='56px'  >Back</Button>
+
     </div>
   );
 }
