@@ -12,7 +12,7 @@ function Success() {
   },[])
 if(!data){
   return<div className="p-1 mt-5 w-96 m-auto font-Noto">
-    This page is obly visible after payment is success.
+    This page is only visible after payment is success.
     </div>
 }
   let res = JSON.parse(atob(data));
