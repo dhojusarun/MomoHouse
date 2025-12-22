@@ -50,7 +50,7 @@ function Header() {
           {" "}
           <AiFillTikTok color="black" size={25} />{" "}
         </NavLink>
-        <NavLink className=" rounded-full  " to="https://www.tiktok.com/en/">
+        <NavLink className=" rounded-full  " to="https://www.instagram.com/">
           {" "}
           <FaInstagram color="black" size={25} />{" "}
         </NavLink>
