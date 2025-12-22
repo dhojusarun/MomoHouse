@@ -17,7 +17,7 @@ function Profile() {
             <div className="w-60 h-60">
               <img
                 className="w-full rounded-2xl"
-                src={user?.picture}
+                src={user.picture}
                 alt="user_image"
               />
             </div>
